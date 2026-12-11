@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile Card Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <h1>Profile card generator</h1>
+      <p class="lead">Fill in the three fields. The server checks them, then your card appears.</p>
+
+      <form id="profile-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Asha Verma" aria-describedby="name-hint">
+          <div class="meta"><span class="hint" id="name-hint"></span></div>
+        </div>
+
+        <div class="field">
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" placeholder="Second-year engineering student who builds small web apps." aria-describedby="bio-hint bio-counter"></textarea>
+          <div class="meta">
+            <span class="hint" id="bio-hint"></span>
+            <span class="counter" id="bio-counter">0 / 300</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="image_url">Image URL</label>
+          <input id="image_url" name="image_url" type="url" inputmode="url" placeholder="https://example.com/photo.jpg" aria-describedby="image_url-hint">
+          <div class="meta"><span class="hint" id="image_url-hint"></span></div>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+        <button type="submit" id="submit-btn" class="btn">Generate Profile</button>
+      </form>
+    </section>
+
+    <section class="stage" aria-label="Profile card preview">
+      <div id="card-slot" class="slot">
+        <p class="placeholder">Your card will appear here.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
